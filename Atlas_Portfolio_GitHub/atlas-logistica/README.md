@@ -1,6 +1,6 @@
 # ATLAS Logística
 
-[Explorar o painel interativo](https://josealison202-cmyk.github.io/atlas-logistica/) · [Guia de leitura](imagens/guia.png) · [Abertura animada](imagens/inicio.gif)
+[Explorar o painel interativo](https://josealison202-cmyk.github.io/Atlas_Portfolio_GitHub/atlas-logistica/) · [Guia de leitura](imagens/guia.png) · [Abertura animada](imagens/inicio.gif)
 
 **Onde investigar primeiro quando o volume cresce e a qualidade cai?** Desenvolvi o ATLAS em Power BI com Power Query e Vega no Deneb para comparar o desempenho de três centros de distribuição e quatro transportadoras. A análise cobre 67.577 entregas entre janeiro de 2025 e novembro de 2026.
 
