@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLAS Logística | José Alison</title>
+<meta name="description" content="Explore 67.577 entregas simuladas por origem, custo, prazo e transportadora em um painel interativo feito com Vega e Deneb.">
+<meta property="og:image" content="https://josealison202-cmyk.github.io/atlas-logistica/imagens/executivo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#fafafa;font:15px/1.55 system-ui,sans-serif}main{max-width:1340px;margin:auto;padding:0 20px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header{padding:16px 0;border-bottom:1px solid #30302d;color:#cecec6}small{color:#ffda4b;letter-spacing:.09em;font-weight:650}h1{font-size:clamp(24px,3.1vw,36px);letter-spacing:-.035em;line-height:1.2;margin:0}button,.guide{font:inherit;font-size:14px;color:#eee;background:#1b1b18;border:1px solid #444439;padding:9px 16px;border-radius:9px;cursor:pointer}button:hover,.guide:hover{border-color:#ffda44}button[aria-pressed=true]{background:#ffd534;color:#080808;border-color:#ffd534}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #ffd534;outline-offset:3px}.bar{padding:20px 0 14px}nav{display:flex;flex-wrap:wrap;gap:8px}#frame{overflow:auto;border:1px solid #35352e;border-radius:15px;background:#090909}#frame svg,#frame img{width:100%;height:auto;display:block;min-width:1000px}#status{margin:0 0 14px;color:#c4c4b9}footer{color:#bdbdb5;font-size:14px;padding:20px 0 36px}footer a{color:#ffdc52}.phone{display:none}#guide{margin:0}#guide img{width:100%;display:block}#guide summary{cursor:pointer;color:#ffdb54;padding:14px 0} @media(max-width:1040px){.phone{display:block;color:#aba99e;margin:0 0 10px;font-size:13px}main{padding:0 12px}header{font-size:13px}button{padding:9px 12px}}
+</style></head>
+<body><main>
+<header><a href="../index.html#atlas">← Portfólio de José Alison</a><small>LOGÍSTICA · DADOS SIMULADOS</small></header>
+<div class="bar"><h1>ATLAS Logística</h1><nav aria-label="Recortes do estudo"><button data-mode="0" disabled>Visão geral</button><button data-mode="1" disabled>Comparar meses</button><button data-mode="2" disabled>Investigar Guarulhos</button></nav></div>
+<p id="status" role="status">Preparando o painel interativo…</p>
+<p class="phone">Deslize na horizontal para explorar o painel ou gire o celular.</p>
+<div id="frame" tabindex="0" aria-label="Painel interativo das entregas"><img src="imagens/executivo.png" alt="Visão geral de 67.577 pedidos com OTIF de 88,81%"></div>
+<details id="guide"><summary>Como ler os indicadores e usar os filtros</summary><img loading="lazy" src="imagens/guia.png" alt="Guia de uso do ATLAS. O OTIF indica a proporção de pedidos completos entregues dentro do prazo."></details>
+<footer><span>José Alison · Estudo desenvolvido no Power BI com Deneb e Vega</span><a download href="fonte/atlas.json">Especificação Vega ↓</a><a download href="fonte/DADOS.pq">Power Query ↓</a><a href="fonte/base-deneb.zip">Dados em CSV ↓</a></footer>
+</main>
+<script src="vega.min.js"></script><script src="conteudo.js"></script>
+<script>
+(async()=>{
+ const status=document.getElementById('status'),frame=document.getElementById('frame'),buttons=[...document.querySelectorAll('button[data-mode]')];
+ try{
+ const unpack=async data=>JSON.parse(await new Response(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+ const [spec,rows]=await Promise.all(window.atlasData.map(unpack));
+ const view=new vega.View(vega.parse(spec),{renderer:'svg'}).initialize(frame).hover();
+ await view.insert('dataset',rows).runAsync();
+ const svg=frame.querySelector('svg');svg.setAttribute('viewBox','0 0 1280 720');
+ const hint='Escolha uma aba ou clique nos cartões para mudar o indicador. A data de referência é a entrega realizada.';
+ status.textContent=hint;
+ let preset=false;
+ for(const key of ['tab','sel0','sel1','sel2','sel3','escolhaA','escolhaB','faixa'])view.addSignalListener(key,()=>{if(!preset){status.textContent=hint;buttons.forEach(b=>b.setAttribute('aria-pressed','false'))}});
+ buttons.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-pressed',String(i===0));b.onclick=async()=>{
+ preset=true;
+ const a=2026*12+9;
+ view.signal('tab',i?6:0).signal('met',-1).signal('pag',0).signal('menu',-1).signal('faixa',{a:0,b:0,pend:0}).signal('escolhaA',i?a:0).signal('escolhaB',i?a+1:0);
+ for(let k=0;k<4;k++)view.signal('sel'+k,i===2&&k===0?'Guarulhos':'Todos');
+ await view.runAsync();preset=false;
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+ status.textContent=[hint,'De outubro a novembro de 2026, os pedidos fora do OTIF passaram de 322 para 663. Veja o recorte de Guarulhos.','Em Guarulhos, os pedidos fora do OTIF passaram de 110 para 325. Isso representa 215 dos 341 casos adicionais da operação.'][i];
+ frame.scrollLeft=0;
+ }});
+ }catch(error){console.error(error);status.textContent='Prévia estática. Para interagir, abra a página em um navegador atualizado.';frame.innerHTML='<img src="imagens/executivo.png" alt="Resumo das entregas simuladas">'}
+})();
+</script></body></html>

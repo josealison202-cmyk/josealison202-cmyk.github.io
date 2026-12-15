@@ -110,7 +110,7 @@ section{padding:96px 0}
 <div class="wrap"><div class="stats"><div class="stat"><b>3–4 dias → 1 dia útil</b><span>Disponibilização de análises de pagamentos</span></div><div class="stat"><b>~90% menos tempo</b><span>Automação de registros: de 10 para 1 minuto</span></div><div class="stat"><b>SQL · Python · BI</b><span>Integração, automação e inteligência operacional</span></div></div></div>
 
 <section id="projetos"><div class="wrap">
-<header class="sec-head"><div class="label">Projetos</div><h2>Estudos de caso, do problema ao resultado.</h2><p>Dois projetos em destaque, com telas reais e uma seleção de automações.</p></header>
+<header class="sec-head"><div class="label">Projetos</div><h2>Estudos de caso, do problema ao resultado.</h2><p>Três projetos em destaque e uma seleção de automações.</p></header>
 
 <article class="case"><div class="case-meta"><span>01</span><span>Business Intelligence</span><span>Operações financeiras</span></div>
 <h3>Automação de pagamentos e análise de performance operacional</h3>
@@ -143,6 +143,24 @@ section{padding:96px 0}
 <figure class="fig"><button type="button" data-img="assets/painel-cartoes-dados.png" data-title="Dados · Propostas do período"><img src="assets/painel-cartoes-dados.png" alt="Tabela de propostas do período" loading="lazy"/></button><figcaption><b>Dados · Propostas do período</b>Tabela de acordos com filtros por faixa de atraso, acionamento e tipo de acordo.</figcaption></figure>
 </div>
 <p class="safety">As telas usam uma base de dados fictícia, criada com a mesma estrutura da original. Valores, filas, carteiras e datas não correspondem a dados reais.</p></article>
+
+<article class="case" id="atlas">
+<div class="case-meta"><span>03</span><span>Business Intelligence</span><span>Logística · Estudo com dados simulados</span></div>
+<h3>ATLAS Logística — Onde o prazo de entrega piorou quando o volume cresceu?</h3>
+<div class="case-intro"><p>Criei um painel de Power BI para acompanhar <strong>67.577 pedidos</strong> de três centros de distribuição. O OTIF mede a parcela de entregas que chegaram no prazo e com todos os itens.</p>
+<p>De outubro para novembro de 2026, o volume cresceu <strong>40,17%</strong> e o OTIF caiu de 89,59% para 84,71%. Separei as entregas por origem para identificar onde investigar primeiro.</p></div>
+<div class="psr"><div><h4>Problema</h4><p>O aumento do volume explica parte dos atrasos. Em quais centros a proporção de entregas com falha também aumentou?</p></div>
+<div><h4>O que fiz</h4><p>Usei Power Query e Vega no Deneb para comparar meses, cruzar prazos com custos e ordenar as ocorrências por frequência.</p></div>
+<div><h4>Resultado</h4><p>Guarulhos concentrou 215 dos 341 pedidos adicionais fora do OTIF. O centro responde por 63% do aumento e é o primeiro ponto a investigar.</p></div></div>
+<div class="tags"><span>Power BI</span><span>Power Query · M</span><span>Deneb</span><span>Vega</span><span>OTIF</span><span>Pareto</span></div>
+<div class="cta" style="margin:24px 0 36px"><a class="btn primary" href="atlas-logistica/index.html">Explorar painel interativo →</a><a class="btn" href="https://github.com/josealison202-cmyk/josealison202-cmyk.github.io/tree/main/atlas-logistica">Ver código e dados ↗</a></div>
+<div class="gal-h"><h4>ATLAS em quatro telas</h4><span>Toque para ampliar</span></div>
+<div class="grid">
+<figure class="fig"><button type="button" data-img="atlas-logistica/imagens/executivo.png" data-title="ATLAS · Visão executiva"><img src="atlas-logistica/imagens/executivo.png" alt="ATLAS — Visão executiva" loading="lazy" width="1280" height="720" style="height:auto"/></button><figcaption><b>Visão executiva</b>No período completo, 60.015 pedidos atenderam aos dois critérios de entrega.</figcaption></figure>
+<figure class="fig"><button type="button" data-img="atlas-logistica/imagens/comparativo.png" data-title="ATLAS · Outubro e novembro de 2026"><img src="atlas-logistica/imagens/comparativo.png" alt="ATLAS — Outubro e novembro de 2026" loading="lazy" width="1280" height="720" style="height:auto"/></button><figcaption><b>Outubro e novembro de 2026</b>O total de atrasos passou de 253 para 558, enquanto o custo por pedido subiu 8,78%.</figcaption></figure>
+<figure class="fig"><button type="button" data-img="atlas-logistica/imagens/prazos.png" data-title="ATLAS · Prazos por origem"><img src="atlas-logistica/imagens/prazos.png" alt="ATLAS — Prazos por origem" loading="lazy" width="1280" height="720" style="height:auto"/></button><figcaption><b>Prazos por origem</b>O mapa de calor compara a taxa de atrasos por centro e dia da semana.</figcaption></figure>
+<figure class="fig"><button type="button" data-img="atlas-logistica/imagens/rotas.png" data-title="ATLAS · Rotas de maior volume"><img src="atlas-logistica/imagens/rotas.png" alt="ATLAS — Rotas de maior volume" loading="lazy" width="1280" height="720" style="height:auto"/></button><figcaption><b>Rotas de maior volume</b>O mapa liga as cidades de origem e destino. Os traços são ilustrativos.</figcaption></figure>
+</div><p class="safety">Estudo de portfólio com dados fictícios. Os resultados descrevem o cenário simulado. A demonstração executa a especificação Vega no navegador.</p></article>
 
 <div style="margin-top:96px"><header class="sec-head" style="margin-bottom:28px"><div class="label">Outros projetos</div><h2>Automação aplicada a problemas reais.</h2></header>
 <div class="row"><div class="n">03</div><div><h3>Automação de registros operacionais</h3><p>Aplicação em Excel e VBA para padronizar e acelerar uma rotina repetitiva. Controles complementares contribuíram para análises de dias de atuação e perfis de clientes.</p></div><aside><b>10 min → 1 min</b>Redução aproximada de 90% no tempo médio de execução.</aside></div>
